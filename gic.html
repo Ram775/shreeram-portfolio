@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Public Disclosures, Periodic Disclosures, CSR Corner, Stewardship Policy, and Re - Takaful.">
+  <base href="https://gic.netbeanssystems.com/">
+  <title>Public Disclosures</title>
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #034795;
+      --accent-hover: #2768AD;
+      --border: #e2e8f0;
+      --border-subtle: #cbd5e1;
+      --focus-ring: #2768AD;
+      --unavailable-bg: #f1f5f9;
+      --unavailable-text: #64748b;
+      --unavailable-border: #e2e8f0;
+      --group-bg: #f1f5f9;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.25rem 0.9rem 2.5rem;
+    }
+
+    header {
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    h1 {
+      font-size: clamp(1.15rem, 3.2vw, 1.45rem);
+      font-weight: 700;
+      margin: 0 0 0.65rem 0;
+      color: var(--accent);
+      line-height: 1.3;
+    }
+
+    .search-wrapper {
+      position: relative;
+      margin-top: 0.65rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.875rem;
+      color: var(--text-main);
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--focus-ring);
+      box-shadow: 0 0 0 2px rgba(39, 104, 173, 0.15);
+    }
+
+    .doc-list,
+    .sub-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .sub-list {
+      display: none;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 0.5rem 0.75rem 0.7rem;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-color);
+    }
+
+    .doc-group.is-open > .sub-list {
+      display: flex;
+    }
+
+    .doc-item,
+    .doc-group {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .doc-item:hover,
+    .doc-group:hover {
+      border-color: var(--border-subtle);
+    }
+
+    .doc-item.is-hidden,
+    .doc-group.is-hidden {
+      display: none;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 0.85rem;
+      background-color: var(--group-bg);
+    }
+
+    .group-toggle {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.15rem 0;
+      background: transparent;
+      border: 0;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .group-toggle:hover {
+      color: var(--accent-hover);
+    }
+
+    .group-toggle:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .chevron {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      transition: transform 0.15s ease;
+    }
+
+    .doc-group.is-open .chevron {
+      transform: rotate(90deg);
+    }
+
+    .group-page-link {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .group-page-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .group-page-link.is-hidden {
+      display: none;
+    }
+
+    .sub-heading {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0.3rem 0.25rem 0.1rem;
+    }
+
+    .sub-heading.is-hidden {
+      display: none;
+    }
+
+    .doc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.68rem 0.85rem;
+      min-height: 44px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 450;
+      background-color: var(--card-bg);
+      border-radius: 6px;
+      transition: opacity 0.15s ease;
+    }
+
+    .sub-list .doc-link {
+      border: 1px solid var(--border);
+    }
+
+    .doc-link:hover .doc-title {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .doc-link:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .doc-link[aria-disabled="true"] {
+      opacity: 0.85;
+      cursor: default;
+    }
+
+    .doc-link[aria-disabled="true"]:hover .doc-title {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .doc-title {
+      flex: 1;
+      word-break: break-word;
+      transition: filter 0.15s ease, color 0.15s ease;
+    }
+
+    .doc-link.is-empty .doc-title {
+      filter: blur(2.5px);
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .doc-status {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--unavailable-text);
+      background-color: var(--unavailable-bg);
+      border: 1px solid var(--unavailable-border);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .file-icon,
+    .pdf-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+    }
+
+    .file-icon.is-hidden {
+      display: none;
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+    }
+
+    .no-results.visible {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0.9rem 0.65rem 2rem;
+      }
+      .doc-link {
+        padding: 0.62rem 0.72rem;
+        font-size: 0.8125rem;
+      }
+      .group-header {
+        padding: 0.58rem 0.72rem;
+      }
+      .file-icon,
+      .pdf-icon {
+        width: 20px;
+        height: 20px;
+      }
+      .doc-status {
+        font-size: 0.7rem;
+        padding: 0.15rem 0.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg style="display: none;" aria-hidden="true">
+    <!-- PDF Icon (#dc2626 red) -->
+    <symbol id="pdf-icon" viewBox="0 0 68 68" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M15.13 47.8714C12.7254 46.6379 9.88617 46.145 7.0975 46.4771H0V67.9281H5.6525V59.741H8.075C10.5846 59.9579 13.1063 59.4402 15.215 58.2752C17.0049 56.9837 17.9917 55.0731 17.8925 53.0912C18.025 51.0785 16.9966 49.1354 15.13 47.8714ZM10.5825 55.701C9.51486 56.0964 8.34103 56.2445 7.1825 56.1301H5.525V50.0523H7.1825C8.38607 49.9447 9.6003 50.144 10.6675 50.6243C11.6614 51.2066 12.2246 52.1813 12.155 53.1984C12.2838 54.2239 11.6623 55.213 10.5825 55.701ZM30.0475 46.4771H22.9925V67.9281H29.75C33.1938 68.2116 36.6618 67.653 39.7375 66.3193C43.1218 64.1975 44.9299 60.7346 44.4975 57.2026C44.7508 54.1767 43.4692 51.2021 40.97 49.0155C37.8829 46.9686 33.9459 46.0537 30.0475 46.4771ZM35.6575 63.0659C33.8869 63.9031 31.8595 64.2766 29.835 64.1384H28.73V50.2668H29.75C33.32 50.2668 34.7225 50.5528 36.125 51.6254C37.8271 53.1161 38.7062 55.1399 38.5475 57.2026C38.7661 59.4349 37.6898 61.6187 35.6575 63.0659ZM50.7025 67.9281H56.44V58.9544H68V55.1648H56.44V50.2668H68V46.4771H50.7025V67.9281ZM46.75 0H0V39.3268H8.5V32.1765V28.4226V7.15033H43.2225L59.5 20.8432V28.4226V32.1765V39.3268H68V17.8758L46.75 0Z" fill="#dc2626"/>
+    </symbol>
+
+    <!-- DOC / DOCX Icon (#1d4ed8 blue) -->
+    <symbol id="doc-icon" viewBox="0 0 68 68" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M0 46.4771H7.1825C10.3 46.4771 12.6 47.4 14.1 49.1C15.5 50.8 16.2 53.4 16.2 57.2C16.2 61 15.5 63.6 14.1 65.3C12.6 67 10.3 67.9281 7.1825 67.9281H0V46.4771ZM5.525 50.2668V64.1384H7.05C8.85 64.1384 10.05 63.5 10.65 62.2C11.25 60.9 11.55 59.2 11.55 57.2C11.55 55.2 11.25 53.5 10.65 52.2C10.05 50.9 8.85 50.2668 7.05 50.2668H5.525ZM29.8 46.15C35.4 46.15 39.05 50.45 39.05 57.2C39.05 63.95 35.4 68.25 29.8 68.25C24.2 68.25 20.55 63.95 20.55 57.2C20.55 50.45 24.2 46.15 29.8 46.15ZM29.8 50.25C27.3 50.25 26.1 53.15 26.1 57.2C26.1 61.25 27.3 64.15 29.8 64.15C32.3 64.15 33.5 61.25 33.5 57.2C33.5 53.15 32.3 50.25 29.8 50.25ZM53.5 46.15C56.7 46.15 59.1 47.3 60.6 49.4L56.7 52.3C55.8 51 54.7 50.25 53.3 50.25C50.3 50.25 48.6 52.8 48.6 57.2C48.6 61.6 50.3 64.15 53.3 64.15C54.8 64.15 56 63.3 57 61.8L60.9 64.7C59.3 66.9 56.8 68.25 53.5 68.25C47.4 68.25 43.1 64 43.1 57.2C43.1 50.4 47.4 46.15 53.5 46.15ZM46.75 0H0V39.3268H8.5V32.1765V28.4226V7.15033H43.2225L59.5 20.8432V28.4226V32.1765V39.3268H68V17.8758L46.75 0Z" fill="#1d4ed8"/>
+    </symbol>
+
+    <!-- XLS / XLSX Icon (#15803d green) -->
+    <symbol id="xls-icon" viewBox="0 0 68 68" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M0.4 46.4771H6.6L10.4 53.5L14.2 46.4771H20.4L13.8 57.1L20.8 67.9281H14.5L10.4 60.5L6.3 67.9281H0L7 57.1L0.4 46.4771ZM24.2 46.4771H29.7V63.65H40.2V67.9281H24.2V46.4771ZM52.8 46.15C56.4 46.15 59.1 47.4 60.6 49.8L56.5 52.5C55.6 50.9 54.3 50.15 52.5 50.15C50.6 50.15 49.4 50.95 49.4 52.15C49.4 53.45 50.5 54.15 53.5 54.9C58.2 56.1 60.9 58 60.9 61.8C60.9 65.7 57.5 68.25 52.5 68.25C48.1 68.25 45.1 66.55 43.5 63.7L47.7 61.1C48.8 63.1 50.4 64.15 52.6 64.15C54.7 64.15 55.9 63.25 55.9 61.85C55.9 60.45 54.6 59.75 51.3 58.9C46.9 57.8 44.4 55.9 44.4 52.3C44.4 48.6 47.8 46.15 52.8 46.15ZM46.75 0H0V39.3268H8.5V32.1765V28.4226V7.15033H43.2225L59.5 20.8432V28.4226V32.1765V39.3268H68V17.8758L46.75 0Z" fill="#15803d"/>
+    </symbol>
+
+    <!-- CSV Icon (#0f766e teal) -->
+    <symbol id="csv-icon" viewBox="0 0 68 68" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M13.5 46.15C16.7 46.15 19.1 47.3 20.6 49.4L16.7 52.3C15.8 51 14.7 50.25 13.3 50.25C10.3 50.25 8.6 52.8 8.6 57.2C8.6 61.6 10.3 64.15 13.3 64.15C14.8 64.15 16 63.3 17 61.8L20.9 64.7C19.3 66.9 16.8 68.25 13.5 68.25C7.4 68.25 3.1 64 3.1 57.2C3.1 50.4 7.4 46.15 13.5 46.15ZM32.8 46.15C36.4 46.15 39.1 47.4 40.6 49.8L36.5 52.5C35.6 50.9 34.3 50.15 32.5 50.15C30.6 50.15 29.4 50.95 29.4 52.15C29.4 53.45 30.5 54.15 33.5 54.9C38.2 56.1 40.9 58 40.9 61.8C40.9 65.7 37.5 68.25 32.5 68.25C28.1 68.25 25.1 66.55 23.5 63.7L27.7 61.1C28.8 63.1 30.4 64.15 32.6 64.15C34.7 64.15 35.9 63.25 35.9 61.85C35.9 60.45 34.6 59.75 31.3 58.9C26.9 57.8 24.4 55.9 24.4 52.3C24.4 48.6 27.8 46.15 32.8 46.15ZM44.2 46.4771H50.3L54.3 61.4L58.3 46.4771H64.4L57.7 67.9281H50.9L44.2 46.4771ZM46.75 0H0V39.3268H8.5V32.1765V28.4226V7.15033H43.2225L59.5 20.8432V28.4226V32.1765V39.3268H68V17.8758L46.75 0Z" fill="#0f766e"/>
+    </symbol>
+
+    <!-- YouTube Icon (#dc2626 red badge + white play triangle) -->
+    <symbol id="youtube-icon" viewBox="0 0 24 24" fill="none">
+      <rect x="2" y="4.5" width="20" height="15" rx="4" fill="#dc2626"/>
+      <polygon points="10,8.8 15.5,12 10,15.2" fill="#ffffff"/>
+    </symbol>
+
+    <!-- Image Icon (#0284c7 sky blue photo frame) -->
+    <symbol id="img-icon" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <circle cx="8.5" cy="8.5" r="1.5"/>
+      <polyline points="21 15 16 10 5 21"/>
+    </symbol>
+
+    <!-- External / Web Link Icon (#034795 accent blue) -->
+    <symbol id="link-icon" viewBox="0 0 24 24" fill="none" stroke="#034795" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+      <polyline points="15 3 21 3 21 9"/>
+      <line x1="10" y1="14" x2="21" y2="3"/>
+    </symbol>
+
+    <!-- Chevron Icon -->
+    <symbol id="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"/>
+    </symbol>
+  </svg>
+
+  <main class="container">
+    <header>
+      <h1>Public Disclosures</h1>
+      <div class="search-wrapper">
+        <label for="searchFilter" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Filter public disclosures</label>
+        <input type="search" id="searchFilter" class="search-input" placeholder="Search disclosures, years, quarters, CSR reports, stewardship, or Takaful..." autocomplete="off">
+      </div>
+    </header>
+
+    <ul class="doc-list" id="docList">
+      <li class="doc-item">
+        <a class="doc-link" href="" target="_blank" rel="noopener noreferrer">
+          <span class="doc-title">Annual Reports</span>
+          <svg class="file-icon" aria-hidden="true"><use href="#link-icon"/></svg>
+        </a>
+      </li>
+
+      <li class="doc-item">
+        <a class="doc-link" href="" target="_blank" rel="noopener noreferrer">
+          <span class="doc-title">Periodic Disclosures for the years 2005-2009</span>
+          <svg class="file-icon" aria-hidden="true"><use href="#link-icon"/></svg>
+        </a>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2010-11</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">1st Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">2nd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">3rd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">4th Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Annual 2010 - 2011</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2011-12</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">1st Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">2nd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">3rd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">4th Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Annual 2011 - 2012</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2012-13</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">1st Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">2nd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">3rd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">4th Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Annual 2012-2013</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2013-14</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">1st Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">2nd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">3rd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">4th Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Annual 2013-14</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2014-15</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">1st Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">2nd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">3rd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">4th Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Annual 2014-15</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2015-16</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">1st Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">2nd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">3rd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">4th Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Annual 2015-16</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2016-17</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">1st Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">2nd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">3rd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">4th Quarter</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2017-18</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Disclosure as per stewardship guidelines</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">1st Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">2nd quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">3rd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">4th Quarter</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2018-19</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Disclosure as per stewardship guidelines</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">1st Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">2nd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">3rd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">4th Quarter</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2019-20</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Disclosure as per stewardship guidelines</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">1st Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">3rd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">4th Quarter</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2020-21</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="sub-heading">Disclosure as per stewardship guidelines</li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Apr to June 2020) under Revised Stewardship FY 2020-21</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (July to Sept 2020) under Revised Stewardship FY 2020-21</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Oct to Dec 2020) under Revised Stewardship FY 2020-21</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Jan to Mar 2021) under Revised Stewardship FY 2020-21</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">1st Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">2nd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">3rd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">4th Quarter</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2021-22</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="sub-heading">Disclosure as per stewardship guidelines</li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Apr to June 2021) under Revised Stewardship FY 2021-22</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (July to Sep 2021) under Revised Stewardship FY 2021-22</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Oct to Dec 2021) under Revised Stewardship FY 2021-22</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Jan to Mar 2022) under Revised Stewardship FY 2021-22</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">1st Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">2nd Quarter</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Half year ended 31.03.2022</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2022-23</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="sub-heading">Disclosure as per stewardship guidelines</li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Revised Stewardship Policy 3.0-2022</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Jan to Mar 2023) under Revised Stewardship FY 2022-23</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (April to June 2022) under Revised Stewardship FY 2022-23</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (July to Sept 2022) under Revised Stewardship FY 2022-23</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Oct to Dec 2022) under Revised Stewardship FY 2022-23</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Half year ended 30.09.2022</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Periodic Disclosure for 2022-23</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Periodic Disclosure for 2023-24</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="sub-heading">Disclosure as per stewardship guidelines</li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Apr to June 2023) under Revised Stewardship FY 2023-24</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (July to Sep 2023) under Revised Stewardship FY 2023-24</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Oct to Dec 2023) under Revised Stewardship FY 2023-24</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Half year ended 30.09.2023</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Year ended 31.03.2024</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Public Disclosures for 2024-25</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure under Revised Stewardship for Q1 FY 2024–25</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Jan to Mar 2025) under Revised Stewardship FY 2024-25</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Jul to Sept 2024) under Revised Stewardship FY 2024-25</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Oct to Dec 2024) under Revised Stewardship FY 2024-25</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Half Year ended 30.09.2024</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Year ended 31.03.2025</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-item">
+        <a class="doc-link" href="" target="_blank" rel="noopener noreferrer">
+          <span class="doc-title">Stewardship Policy</span>
+        </a>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>CSR Corner</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">CSR Activities 25-26</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Impact Assessment Report Karuna Hospital</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Impact Assessment Report Mahesh Foundation</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Impact Assessment Report Rouble Nagi Art Foundation</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">CSR Policy 2025 Ver 10.0</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">CSR Activities 2024-25</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Impact Assessment Report- CSR Projects 2024-25</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">CSR Activities FY 2022-23</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Impact Assessment Report – Smile Foundation (2021-22)</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Impact Assessment Report – The Leprosy Mission Trust of India (2022-23)</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Impact Assessment Report – 3 Projects – ALIMCO+Ashray 2023-24+BBKGSS</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Re - Takaful</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Shariah Certificate for FY 2020-21</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Shariah Approval Certificate for 2018-19</span></a></li>
+        </ul>
+      </li>
+
+      <li class="doc-group">
+        <div class="group-header">
+          <button type="button" class="group-toggle" aria-expanded="false">
+            <svg class="chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            <span>Public Disclosures for 2025-26</span>
+          </button>
+          <a class="group-page-link" href="" target="_blank" rel="noopener noreferrer">View Page</a>
+        </div>
+        <ul class="sub-list">
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure(Jan to Mar 2026) under Revised Stewardship for Q4 FY 2025–26</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Apr to Jun 2025) under Revised Stewardship FY 2025-26</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Jul to Sept 2025) under Revised Stewardship FY 2025-26</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Quarterly Disclosure (Oct to Dec 2025) under Revised Stewardship FY 2025-26</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Half Year ended 30.09.2025</span></a></li>
+          <li class="doc-item"><a class="doc-link" href="" target="_blank" rel="noopener noreferrer"><span class="doc-title">Half Year ended 31.03.2026</span></a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="no-results" id="noResults">
+      No matching disclosures found.
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchFilter");
+      const docList = document.getElementById("docList");
+      const noResults = document.getElementById("noResults");
+
+      function isEmptyHref(href) {
+        const trimmed = (href || "").trim().toLowerCase();
+        return !trimmed || trimmed === "#" || trimmed.startsWith("javascript:");
+      }
+
+      function getFileMeta(href) {
+        if (isEmptyHref(href)) {
+          return { iconId: null, labelType: "Content not available" };
+        }
+        const clean = href.split(/[?#]/)[0].toLowerCase();
+
+        if (/(?:youtube\.com\/watch|youtu\.be\/)/.test(clean)) {
+          return { iconId: "#youtube-icon", labelType: "YouTube video" };
+        }
+        if (/\.csv$/.test(clean)) {
+          return { iconId: "#csv-icon", labelType: "CSV file" };
+        }
+        if (/\.(xlsx|xls)$/.test(clean)) {
+          return { iconId: "#xls-icon", labelType: "Excel spreadsheet" };
+        }
+        if (/\.(docx|doc)$/.test(clean)) {
+          return { iconId: "#doc-icon", labelType: "Word document" };
+        }
+        if (/\.pdf$/.test(clean)) {
+          return { iconId: "#pdf-icon", labelType: "PDF" };
+        }
+        if (/\.(jpg|jpeg|png|gif|webp|svg)$/.test(clean)) {
+          return { iconId: "#img-icon", labelType: "Image" };
+        }
+
+        return { iconId: "#link-icon", labelType: "Web link" };
+      }
+
+      function syncDocLinks() {
+        document.querySelectorAll(".doc-link").forEach((link) => {
+          const rawHref = link.getAttribute("href") || "";
+          const isEmpty = isEmptyHref(rawHref);
+          const titleEl = link.querySelector(".doc-title");
+          const titleText = titleEl ? titleEl.textContent.trim() : "";
+          let svgEl = link.querySelector(".file-icon");
+
+          if (!svgEl) {
+            svgEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svgEl.setAttribute("class", "file-icon");
+            svgEl.setAttribute("aria-hidden", "true");
+            const useEl = document.createElementNS("http://www.w3.org/2000/svg", "use");
+            svgEl.appendChild(useEl);
+            link.appendChild(svgEl);
+          }
+
+          const useEl = svgEl.querySelector("use");
+          const meta = getFileMeta(rawHref);
+          let statusEl = link.querySelector(".doc-status");
+
+          
+
+          if (!isEmpty) {
+            link.removeAttribute("aria-disabled");
+            if (statusEl) statusEl.remove();
+            svgEl.classList.remove("is-hidden");
+            svgEl.classList.toggle("pdf-icon", meta.iconId === "#pdf-icon");
+            if (useEl && meta.iconId) {
+              useEl.setAttribute("href", meta.iconId);
+            }
+            if (titleText) {
+              link.setAttribute("aria-label", `${titleText} (${meta.labelType}, opens in a new tab)`);
+            }
+          } else {
+            link.setAttribute("aria-disabled", "true");
+            svgEl.classList.add("is-hidden");
+            if (!statusEl) {
+              statusEl = document.createElement("span");
+              statusEl.className = "doc-status";
+              statusEl.textContent = "Content not available";
+              link.appendChild(statusEl);
+            }
+            if (titleText) {
+              link.setAttribute("aria-label", `${titleText} (Content not available)`);
+            }
+            if (!link.dataset.boundEmptyClick) {
+              link.dataset.boundEmptyClick = "true";
+              link.addEventListener("click", (e) => {
+                if (isEmptyHref(link.getAttribute("href"))) {
+                  e.preventDefault();
+                }
+              });
+            }
+          }
+        });
+
+        document.querySelectorAll(".group-page-link").forEach((pageLink) => {
+          const rawHref = pageLink.getAttribute("href") || "";
+          const empty = isEmptyHref(rawHref);
+          pageLink.classList.toggle("is-hidden", empty);
+          if (empty && !pageLink.dataset.boundEmptyPageClick) {
+            pageLink.dataset.boundEmptyPageClick = "true";
+            pageLink.addEventListener("click", (e) => {
+              if (isEmptyHref(pageLink.getAttribute("href"))) {
+                e.preventDefault();
+              }
+            });
+          }
+        });
+      }
+
+      function bindAccordions() {
+        document.querySelectorAll(".group-toggle").forEach((btn) => {
+          if (btn.dataset.boundToggle) return;
+          btn.dataset.boundToggle = "true";
+          btn.addEventListener("click", () => {
+            const group = btn.closest(".doc-group");
+            if (!group) return;
+            const expanded = group.classList.toggle("is-open");
+            btn.setAttribute("aria-expanded", String(expanded));
+            notifyParentHeight();
+          });
+        });
+      }
+
+      function notifyParentHeight() {
+        const h = Math.max(
+          document.documentElement ? document.documentElement.scrollHeight : 0,
+          document.body ? document.body.scrollHeight : 0
+        );
+        if (h > 0 && window.parent) {
+          window.parent.postMessage({ type: "CMS_IFRAME_HEIGHT", height: h }, "*");
+        }
+      }
+
+      function filterDocuments(rawQuery) {
+        const query = (rawQuery || "").toLowerCase().trim();
+        let visibleTopCount = 0;
+
+        const topChildren = docList ? Array.from(docList.children) : [];
+
+        topChildren.forEach((node) => {
+          if (node.classList.contains("doc-item")) {
+            const titleEl = node.querySelector(".doc-title");
+            const text = titleEl ? titleEl.textContent.toLowerCase() : "";
+            const matches = !query || text.includes(query);
+            node.classList.toggle("is-hidden", !matches);
+            if (matches) visibleTopCount += 1;
+          } else if (node.classList.contains("doc-group")) {
+            const toggleBtn = node.querySelector(".group-toggle");
+            const groupLabelEl = toggleBtn ? toggleBtn.querySelector("span") : null;
+            const groupText = groupLabelEl ? groupLabelEl.textContent.toLowerCase() : "";
+            const groupMatches = Boolean(query && groupText.includes(query));
+
+            const subItems = Array.from(node.querySelectorAll(".sub-list .doc-item"));
+            let matchingSubCount = 0;
+
+            subItems.forEach((subItem) => {
+              const titleEl = subItem.querySelector(".doc-title");
+              const subText = titleEl ? titleEl.textContent.toLowerCase() : "";
+              const subMatches = !query || groupMatches || subText.includes(query);
+              subItem.classList.toggle("is-hidden", !subMatches);
+              if (subMatches) matchingSubCount += 1;
+            });
+
+            const groupVisible = !query || groupMatches || matchingSubCount > 0;
+            node.classList.toggle("is-hidden", !groupVisible);
+
+            if (query && groupVisible) {
+              node.classList.add("is-open");
+              if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "true");
+            } else if (!query) {
+              const isExpanded = toggleBtn && toggleBtn.getAttribute("aria-expanded") === "true";
+              node.classList.toggle("is-open", Boolean(isExpanded));
+            }
+
+            if (groupVisible) visibleTopCount += 1;
+          }
+        });
+
+        if (noResults) {
+          noResults.classList.toggle("visible", visibleTopCount === 0);
+        }
+
+        notifyParentHeight();
+      }
+
+      bindAccordions();
+      syncDocLinks();
+      filterDocuments(searchInput ? searchInput.value : "");
+
+      if (docList && typeof MutationObserver !== "undefined") {
+        const observer = new MutationObserver(() => {
+          bindAccordions();
+          syncDocLinks();
+          filterDocuments(searchInput ? searchInput.value : "");
+        });
+        observer.observe(docList, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["href"]
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", (event) => {
+          filterDocuments(event.target.value);
+        });
+      }
+
+      window.addEventListener("load", notifyParentHeight);
+      window.addEventListener("resize", notifyParentHeight);
+
+      if (typeof ResizeObserver !== "undefined" && document.body) {
+        const ro = new ResizeObserver(notifyParentHeight);
+        ro.observe(document.body);
+      }
+    })();
+  </script>
+</body>
+</html>
